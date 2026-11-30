@@ -20,3 +20,7 @@ data "aws_route53_zone" "olzak" {
   name = "olzak.click"
   private_zone = false
 }
+
+data "aws_sns_topic" "email" {
+  name = "email"
+}

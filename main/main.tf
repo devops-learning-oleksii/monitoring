@@ -22,6 +22,10 @@ resource "aws_instance" "httpd" {
 
   user_data = file("${path.module}/configs/user_data.sh")
   depends_on = [ aws_ssm_parameter.cloudwatch_config ]
+
+  lifecycle {
+    ignore_changes = [ security_groups ]
+  }
 }
 
 resource "aws_lb" "httpd" {
