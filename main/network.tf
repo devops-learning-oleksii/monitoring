@@ -30,12 +30,12 @@ module "sg" {
 
 resource "aws_route53_record" "www" {
   zone_id = data.aws_route53_zone.olzak.zone_id
-  name = "www"
-  type = "A"
+  name    = "www"
+  type    = "A"
 
   alias {
-    name = aws_lb.httpd.dns_name
-    zone_id = aws_lb.httpd.zone_id
+    name                   = aws_lb.httpd.dns_name
+    zone_id                = aws_lb.httpd.zone_id
     evaluate_target_health = true
   }
 }
